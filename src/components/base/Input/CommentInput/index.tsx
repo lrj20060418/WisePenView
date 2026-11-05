@@ -48,6 +48,7 @@ function CommentInput({
   autoFocus,
   imageUploadEnabled = true,
   showActions = true,
+  actionsPlacement = 'below',
   onChange,
   onAddImages,
   onRemoveImage,
@@ -86,8 +87,31 @@ function CommentInput({
     handleSubmit();
   };
 
+  const actions = showActions ? (
+    <div className={styles.actions}>
+      {onCancel && labels.cancel ? (
+        <AppButton variant="ghost" size="sm" isDisabled={disabled} onPress={onCancel}>
+          {labels.cancel}
+        </AppButton>
+      ) : null}
+      <AppButton
+        variant="primary"
+        size="sm"
+        isDisabled={disabled || !canSubmit}
+        aria-busy={disabled || undefined}
+        onPress={handleSubmit}
+      >
+        {labels.submit}
+      </AppButton>
+    </div>
+  ) : null;
+
   return (
-    <div className={styles.composer}>
+    <div
+      className={
+        actionsPlacement === 'end' ? `${styles.composer} ${styles.composerEnd}` : styles.composer
+      }
+    >
       {pendingImages.length > 0 ? (
         <div className={styles.pendingImages}>
           {pendingImages.map((image) => (
@@ -101,35 +125,38 @@ function CommentInput({
         </div>
       ) : null}
 
-      <div className={styles.inputWrap}>
-        <TextArea
-          value={value}
-          rows={1}
-          autoFocus={autoFocus}
-          disabled={disabled}
-          className={styles.textarea}
-          aria-label={placeholder}
-          placeholder={placeholder}
-          onChange={(event) => onChange(event.target.value)}
-          onPaste={handlePaste}
-          onKeyDown={handleKeyDown}
-        />
-        <div className={styles.inlineActions}>
-          <EmojiPicker
-            label={labels.insertEmoji}
+      <div className={styles.row}>
+        <div className={styles.inputWrap}>
+          <TextArea
+            value={value}
+            rows={1}
+            autoFocus={autoFocus}
             disabled={disabled}
-            onSelect={(emojiId) => onChange(`${value}${emojiId}`)}
+            className={styles.textarea}
+            aria-label={placeholder}
+            placeholder={placeholder}
+            onChange={(event) => onChange(event.target.value)}
+            onPaste={handlePaste}
+            onKeyDown={handleKeyDown}
           />
-          {imageUploadEnabled ? (
-            <AppIconButton
-              icon={<ImagePlus size={15} aria-hidden />}
-              label={labels.addImage}
-              size="sm"
-              isDisabled={disabled}
-              onPress={() => imageInputRef.current?.click()}
+          <div className={styles.inlineActions}>
+            <EmojiPicker
+              label={labels.insertEmoji}
+              disabled={disabled}
+              onSelect={(emojiId) => onChange(`${value}${emojiId}`)}
             />
-          ) : null}
+            {imageUploadEnabled ? (
+              <AppIconButton
+                icon={<ImagePlus size={15} aria-hidden />}
+                label={labels.addImage}
+                size="sm"
+                isDisabled={disabled}
+                onPress={() => imageInputRef.current?.click()}
+              />
+            ) : null}
+          </div>
         </div>
+        {actionsPlacement === 'end' ? actions : null}
       </div>
 
       {imageUploadEnabled ? (
@@ -146,24 +173,7 @@ function CommentInput({
         />
       ) : null}
 
-      {showActions ? (
-        <div className={styles.actions}>
-          {onCancel && labels.cancel ? (
-            <AppButton variant="ghost" size="sm" isDisabled={disabled} onPress={onCancel}>
-              {labels.cancel}
-            </AppButton>
-          ) : null}
-          <AppButton
-            variant="primary"
-            size="sm"
-            isDisabled={disabled || !canSubmit}
-            aria-busy={disabled || undefined}
-            onPress={handleSubmit}
-          >
-            {labels.submit}
-          </AppButton>
-        </div>
-      ) : null}
+      {actionsPlacement === 'below' ? actions : null}
     </div>
   );
 }

@@ -1,0 +1,257 @@
+.section {
+  --comment-avatar-size: var(--control-height-sm, 28px);
+  --comment-action-size: var(--control-height-sm, 28px);
+  --comment-thread-indent: calc(var(--comment-avatar-size) + var(--space-sm));
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin-top: var(--space-sm);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--separator, var(--border-light, var(--border)));
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sortTabs {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.sortTabsList {
+  width: auto;
+}
+
+.sortTab {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: var(--control-height-sm, 28px);
+  padding: 0 var(--space-xs);
+  font-size: var(--font-size-xs, 0.75rem);
+  line-height: 1.4;
+}
+
+.composer {
+  width: 100%;
+  min-width: 0;
+  /* 分割线紧贴上一条评论 padding 底边，线下方再留输入间距 */
+  padding-top: var(--space-sm);
+  border-top: 1px solid color-mix(in srgb, var(--border-light, var(--border)) 55%, transparent);
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.threadItem {
+  min-width: 0;
+  padding: var(--space-sm) 0;
+
+  & + & {
+    border-top: 1px solid color-mix(in srgb, var(--border-light, var(--border)) 55%, transparent);
+  }
+}
+
+.item {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: var(--comment-avatar-size) minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+
+.avatar {
+  width: var(--comment-avatar-size);
+  height: var(--comment-avatar-size);
+  flex: 0 0 var(--comment-avatar-size);
+  font-size: var(--font-size-xs, 0.75rem);
+}
+
+.body {
+  width: 100%;
+  min-width: 0;
+}
+
+.authorLine {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  color: var(--muted);
+  font-size: var(--font-size-xs, 0.75rem);
+}
+
+.authorMeta {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.authorName {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.replyTo {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: var(--font-size-xs, 0.75rem);
+}
+
+.time {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.content,
+.deletedText {
+  margin: var(--space-xs) 0 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.content {
+  color: var(--foreground);
+}
+
+.deletedText {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-top: var(--space-xs);
+  margin-inline-start: calc(var(--space-xs) * -1);
+}
+
+.actionIcon {
+  min-width: var(--comment-action-size);
+  width: auto;
+  min-height: var(--comment-action-size);
+  height: var(--comment-action-size);
+  padding: 0 var(--space-xs);
+  border-radius: var(--app-radius-button, var(--radius-md));
+  color: var(--muted);
+}
+
+.actionIcon:hover {
+  color: var(--foreground);
+}
+
+.likeCount {
+  margin-inline-start: var(--space-2xs);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.likedButton {
+  color: var(--danger-text, var(--danger, #e11d48));
+}
+
+.likedButton:hover {
+  color: var(--danger-text, var(--danger, #e11d48));
+}
+
+.replyList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  padding-inline-start: var(--comment-thread-indent);
+  list-style: none;
+}
+
+.replyToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  height: var(--control-height-sm, 28px);
+  margin: var(--space-xs) 0 0 var(--comment-thread-indent);
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--app-radius-button, var(--radius-md));
+  color: var(--muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  background: transparent;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--foreground);
+    background: var(--surface-secondary, var(--default));
+  }
+}
+
+.inlineComposer {
+  margin-top: var(--space-sm);
+  padding-inline-start: var(--comment-thread-indent);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-sm) 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}

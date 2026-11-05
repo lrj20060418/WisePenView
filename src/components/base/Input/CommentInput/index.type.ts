@@ -21,6 +21,8 @@ export interface CommentInputProps {
   autoFocus?: boolean;
   imageUploadEnabled?: boolean;
   showActions?: boolean;
+  /** `below` (default): submit under input; `end`: input + submit on one row. */
+  actionsPlacement?: 'below' | 'end';
   onChange(value: string): void;
   onAddImages(files: File[]): void;
   onRemoveImage(imageId: string): void;

@@ -14,6 +14,8 @@ export const GUIDE_TOOL_ID = {
   sidebarDrive: 'sidebar-drive',
   /** 侧栏 HeaderNav：我的小组 */
   sidebarGroups: 'sidebar-groups',
+  /** 侧栏 HeaderNav：资料集市 */
+  sidebarMarket: 'sidebar-market',
   /** 侧栏 HeaderNav：消息 */
   sidebarNotifications: 'sidebar-notifications',
   /** 侧栏内容区顶部的标签工具栏 */

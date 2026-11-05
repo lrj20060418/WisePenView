@@ -11,3 +11,10 @@
   gap: var(--space-md);
   width: min(100%, 320px);
 }
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--muted);
+  word-break: break-all;
+}

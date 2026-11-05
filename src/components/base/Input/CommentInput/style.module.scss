@@ -7,6 +7,75 @@
   gap: var(--space-xs);
 }
 
+.row {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.composerEnd {
+  /* Match AppButton size="sm" so input + submit share one baseline */
+  --composer-end-h: 32px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.composerEnd .row {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.composerEnd .inputWrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-height: var(--composer-end-h);
+}
+
+.composerEnd .actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  padding: 0;
+  height: var(--composer-end-h);
+}
+
+.composerEnd .actions :global(button) {
+  height: var(--composer-end-h);
+  min-height: var(--composer-end-h);
+}
+
+.composerEnd .textarea:global(.textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--composer-end-h) !important;
+  min-height: var(--composer-end-h) !important;
+  max-height: var(--composer-end-h);
+  padding-block: 0;
+  padding-inline: var(--space-sm);
+  padding-inline-end: 2rem;
+  font-size: var(--font-size-sm);
+  line-height: calc(var(--composer-end-h) - 2px);
+  field-sizing: fixed;
+  overflow: hidden;
+}
+
+.composerEnd .inlineActions {
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+}
+
+.composerEnd .inlineActions :global(button) {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+}
+
 .pendingImages {
   display: flex;
   min-width: 0;

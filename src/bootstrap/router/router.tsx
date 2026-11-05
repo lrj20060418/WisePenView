@@ -32,6 +32,14 @@ const Drive = lazy(() => import('@/views/app/drive/Drive'));
 const PublicGroupsPage = lazy(() => import('@/views/app/public/PublicGroupsPage'));
 const PublicCoursesPage = lazy(() => import('@/views/app/public/PublicCoursesPage'));
 const PublicInvitePage = lazy(() => import('@/views/app/public/Invite'));
+const MarketRoute = lazy(() => import('@/views/app/market/MarketRoute'));
+const MarketCommunityHome = lazy(() => import('@/views/app/market/MarketCommunityHome'));
+const MarketSkillMarketplacePage = lazy(
+  () => import('@/views/app/market/MarketSkillMarketplacePage')
+);
+const MarketSkillPublishPage = lazy(() => import('@/views/app/market/MarketSkillPublishPage'));
+const MarketSkillDetailPage = lazy(() => import('@/views/app/market/MarketSkillDetailPage'));
+const MarketUpdatesPage = lazy(() => import('@/views/app/market/MarketUpdatesPage'));
 const GroupDetail = lazy(() => import('@/views/app/group/GroupDetail'));
 const GroupRoute = lazy(() => import('@/views/app/group/GroupRoute'));
 const GroupFilesPage = lazy(() => import('@/views/app/group/GroupDetail/_pages/GroupFilesPage'));
@@ -88,6 +96,9 @@ const driveRouteHandle = {
 } satisfies AppRouteHandle;
 const publicRouteHandle = {
   appSidebar: { selectedHeaderNavKey: APP_SIDEBAR_HEADER_NAV_KEY.PUBLIC },
+} satisfies AppRouteHandle;
+const marketRouteHandle = {
+  appSidebar: { selectedHeaderNavKey: APP_SIDEBAR_HEADER_NAV_KEY.MARKET },
 } satisfies AppRouteHandle;
 const noSidebarSelectionRouteHandle = {
   appSidebar: { selectedHeaderNavKey: null },
@@ -293,6 +304,22 @@ const router = createBrowserRouter([
                 path: 'resources/:resourceType/:resourceId',
                 element: <ResourceRouteBoundary />,
                 handle: driveRouteHandle,
+              },
+              /**
+               * 集市与笔记资源同级挂在主栏全宽区（不进 AppScrollablePageLayout），
+               * 顶栏才能像 ResourceLayoutHeader 一样贴列顶、同高。
+               */
+              {
+                path: 'market',
+                element: <MarketRoute />,
+                handle: marketRouteHandle,
+                children: [
+                  { index: true, element: <MarketCommunityHome /> },
+                  { path: 'updates', element: <MarketUpdatesPage /> },
+                  { path: 'skills', element: <MarketSkillMarketplacePage /> },
+                  { path: 'skills/publish', element: <MarketSkillPublishPage /> },
+                  { path: 'skills/:skillId', element: <MarketSkillDetailPage /> },
+                ],
               },
               {
                 path: 'courses/:courseId',

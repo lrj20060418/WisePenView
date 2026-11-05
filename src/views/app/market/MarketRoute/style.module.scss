@@ -1,0 +1,157 @@
+/**
+ * 资料集市域级布局：
+ * - Community 壳：对齐笔记 ResourceLayout（顶栏固定在列顶，正文独立滚动）
+ * - 旧交易壳：Tab | 搜索 | 操作 + 可滚动内容
+ */
+
+/** 笔记式壳：整列 overflow hidden，顶栏不进滚动流（与 ResourceLayout.root 同构） */
+.shell {
+  --market-page-pad-inline: clamp(var(--space-lg), 3vw, var(--space-2xl));
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--background);
+}
+
+/** 顶栏下方的唯一滚动区 */
+.shellScroll {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.shellScrollInner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--market-page-pad-inline) var(--space-2xl);
+  box-sizing: border-box;
+}
+
+/** 首页：内容区收窄，避免整页拉满；头图仍吃满本栏宽度 */
+.shellScrollInnerHome {
+  max-width: 1120px;
+  padding-top: var(--space-xl);
+}
+
+.pageContainer {
+  --market-page-pad-block-start: var(--space-lg);
+  --market-page-pad-inline: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--market-page-pad-block-start) var(--market-page-pad-inline) var(--space-2xl);
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+/** 非 Community 宽版（购物车等） */
+.pageContainerWide {
+  --market-page-pad-inline: clamp(var(--space-lg), 3vw, var(--space-2xl));
+  max-width: 1600px;
+  padding-inline: var(--market-page-pad-inline);
+}
+
+.pageTitleBlock {
+  min-width: 0;
+  margin-bottom: var(--space-lg);
+}
+
+.pageTitle {
+  margin: 0;
+  color: var(--foreground);
+  font-size: calc(var(--font-size-heading-3) + 4px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.pageSubtitle {
+  display: block;
+  margin-top: var(--space-xs);
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.actionsDivider {
+  width: 1px;
+  height: 1.1rem;
+  margin-inline: var(--space-2xs);
+  background: var(--border-light, var(--border));
+}
+
+.chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.chromeTabs {
+  flex-shrink: 0;
+}
+
+.chromeSearch {
+  flex: 1 1 14rem;
+  min-width: min(100%, 12rem);
+  max-width: 28rem;
+}
+
+.chromeActions {
+  display: inline-flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-left: auto;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .chromeSearch {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .chromeActions {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    --market-page-pad-inline: var(--space-md);
+  }
+
+  .shellScrollInner {
+    padding: var(--space-md) var(--market-page-pad-inline) var(--space-xl);
+  }
+
+  .pageContainer {
+    --market-page-pad-block-start: var(--space-md);
+    --market-page-pad-inline: var(--space-md);
+    padding: var(--market-page-pad-block-start) var(--market-page-pad-inline) var(--space-xl);
+  }
+}

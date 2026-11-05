@@ -1,4 +1,12 @@
-import { Bell, Folder, type LucideIcon, MessageSquarePlus, NotebookPen, Users } from 'lucide-react';
+import {
+  Bell,
+  Folder,
+  type LucideIcon,
+  MessageSquarePlus,
+  NotebookPen,
+  Store,
+  Users,
+} from 'lucide-react';
 
 import { APP_SIDEBAR_HEADER_NAV_KEY, type AppSidebarHeaderNavKey } from '@/config/appSidebar';
 import { GUIDE_TOOL_ID, type GuideToolId } from '@/constants/tour';
@@ -54,6 +62,14 @@ export const APP_SIDEBAR_HEADER_ITEMS: readonly AppSidebarHeaderItem[] = [
     icon: Users,
     to: APP_ROUTE_PATH.GROUPS,
     toolId: GUIDE_TOOL_ID.sidebarGroups,
+  },
+  {
+    type: 'navigate',
+    key: APP_SIDEBAR_HEADER_NAV_KEY.MARKET,
+    labelKey: 'navigation.market',
+    icon: Store,
+    to: APP_ROUTE_PATH.MARKET,
+    toolId: GUIDE_TOOL_ID.sidebarMarket,
   },
   {
     type: 'navigate',

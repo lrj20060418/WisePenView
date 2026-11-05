@@ -3,6 +3,7 @@ export const APP_SIDEBAR_HEADER_NAV_KEY = {
   CHAT: 'chat',
   DRIVE: 'drive',
   PUBLIC: 'public',
+  MARKET: 'market',
   NOTIFICATIONS: 'notifications',
 } as const;
 

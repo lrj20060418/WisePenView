@@ -1,0 +1,9 @@
+@use '@/styles/mixins/scrollbar' as scrollbar;
+
+.body {
+  height: min(420px, 58vh);
+  overflow: auto;
+  border: 1px solid var(--border-light, var(--border));
+  border-radius: var(--app-radius-modal, var(--radius-lg));
+  @include scrollbar.appSubtleScrollbar();
+}

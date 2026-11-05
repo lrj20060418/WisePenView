@@ -1,0 +1,248 @@
+.host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: min(320px, calc(100vw - 32px));
+  max-height: min(460px, 70vh);
+  min-height: 0;
+  padding: var(--space-sm);
+  box-sizing: border-box;
+  /* 与 EmojiPicker / AppPopover 一致的浮层卡片壳 */
+  border: 1px solid var(--border-light, var(--border));
+  border-radius: var(--app-radius-popover);
+  overflow: clip;
+  color: var(--overlay-foreground, var(--foreground));
+  background: var(--overlay, var(--surface));
+  box-shadow: var(--overlay-shadow, var(--card-shadow));
+}
+
+/** 内层已有卡片时，去掉外层 Popover 边框，避免双层描边 */
+.popoverPlain {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+.popoverPlainBody {
+  padding: 0;
+  background: transparent;
+}
+
+.previewRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-2xs);
+}
+
+.previewSlot {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--app-radius-inline, 8px);
+  border: 1px solid var(--border-light, var(--border));
+}
+
+.previewMeta {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.previewName {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.previewHint {
+  margin: 0;
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--muted);
+}
+
+.search {
+  width: 100%;
+}
+
+.sectionLabel {
+  margin: 0;
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.swatchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: var(--app-radius-pill, 999px);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--swatch-color, var(--default));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent);
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.swatchActive {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--accent);
+}
+
+.swatchTransparent {
+  background:
+    linear-gradient(45deg, var(--border) 25%, transparent 25%) 0 0 / 8px 8px,
+    linear-gradient(-45deg, var(--border) 25%, transparent 25%) 0 4px / 8px 8px,
+    var(--surface);
+}
+
+.categoryTabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-2xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.categoryTab {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-pill, 999px);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--font-size-xs, 0.75rem);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--default);
+    color: var(--foreground);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.categoryTabActive {
+  color: var(--accent-text, var(--accent));
+  background: var(--accent-soft, var(--default));
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.gridScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--border-light, var(--border));
+  border-radius: var(--app-radius-content, var(--radius-lg));
+  background: var(--surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px;
+}
+
+.iconCell {
+  aspect-ratio: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-inline, 6px);
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--default);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
+
+.iconCellActive {
+  background: var(--accent-soft, var(--default));
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent-text-strong, var(--accent));
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-lg) var(--space-sm);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--muted);
+}
+
+.iconButton {
+  flex: none;
+}
+
+.triggerPreview {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+/** 与集市 Skill 卡 iconSlot 同构：整格底色 + 描边色 */
+.triggerTile {
+  box-sizing: border-box;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 1px solid var(--border-light, var(--border));
+  border-radius: var(--app-radius-menu-item, 10px);
+  background: var(--default);
+  color: var(--foreground);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}

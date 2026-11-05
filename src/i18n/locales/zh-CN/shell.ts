@@ -7,6 +7,7 @@ const zhCNShell = {
     drive: '我的云盘',
     notifications: '消息通知',
     groups: '我的小组',
+    market: '资料集市',
     back: '后退',
     forward: '前进',
     expandSidebar: '展开侧边栏',
